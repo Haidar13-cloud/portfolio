@@ -1,13 +1,18 @@
 import { PageHeader, ProjectCard, Section } from '@/components/shared'
-import { projects } from '@/data/portfolio'
+import { uiCopy } from '@/data/i18n'
+import { portfolioByLang } from '@/data/portfolio'
+import { usePreferences } from '@/lib/preferences'
 
 export default function Projects() {
+  const { lang } = usePreferences()
+  const p = uiCopy[lang].projects
+  const { projects } = portfolioByLang[lang]
   return (
     <>
-      <PageHeader eyebrow="Proyek" title="Karya & eksplorasi teknis" lead="Pilih proyek untuk melihat deskripsi dan kontribusi." />
+      <PageHeader eyebrow={p.eyebrow} title={p.title} lead={p.lead} />
       <Section>
         <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-          {projects.map((p, i) => <ProjectCard key={p.slug} project={p} index={i} />)}
+          {projects.map((proj, i) => <ProjectCard key={proj.slug} project={proj} index={i} />)}
         </div>
       </Section>
     </>

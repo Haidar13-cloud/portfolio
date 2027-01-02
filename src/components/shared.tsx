@@ -4,6 +4,8 @@ import { ArrowUpRight, ChevronLeft, ChevronRight, Code2, Cpu, PenTool, Wrench, X
 import { Badge } from '@/components/ui/badge'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { TechLogo } from '@/components/TechLogo'
+import { uiCopy } from '@/data/i18n'
+import { usePreferences } from '@/lib/preferences'
 import { cn } from '@/lib/utils'
 import type { Entry, MediaItem, Project } from '@/data/portfolio'
 
@@ -71,6 +73,8 @@ export function Section({ children, className }: { children: ReactNode; classNam
 }
 
 export function ProjectCard({ project, index }: { project: Project; index: number }) {
+  const { lang } = usePreferences()
+  const t = uiCopy[lang].projects
   const cover = project.images?.[0]
   return (
     <Reveal delay={(index % 3) * 80} className="h-full">
@@ -110,11 +114,11 @@ export function ProjectCard({ project, index }: { project: Project; index: numbe
           </div>
 
           <div className="mt-5 flex flex-col gap-3.5 border-t border-border/60 pt-4">
-            <ul className="flex flex-wrap gap-1.5" aria-label="Teknologi">
-              {project.tags.map(t => <li key={t}><Badge>{t}</Badge></li>)}
+            <ul className="flex flex-wrap gap-1.5" aria-label={t.techAria}>
+              {project.tags.map(tag => <li key={tag}><Badge>{tag}</Badge></li>)}
             </ul>
             <span className="inline-flex items-center gap-1.5 text-sm font-medium text-foreground/90 transition-colors group-hover:text-primary">
-              Lihat detail <ArrowUpRight className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              {t.viewDetail} <ArrowUpRight className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </span>
           </div>
         </div>
@@ -136,6 +140,8 @@ export function MediaLightbox({
   onClose: () => void
   onIndexChange: (index: number) => void
 }) {
+  const { lang } = usePreferences()
+  const lb = uiCopy[lang].lightbox
   const dialogRef = useRef<HTMLDialogElement>(null)
   const pressedOutsideRef = useRef(false)
   const isOpen = index >= 0 && index < photos.length
@@ -182,7 +188,7 @@ export function MediaLightbox({
               type="button"
               onClick={onClose}
               autoFocus
-              aria-label="Tutup dokumentasi"
+              aria-label={lb.close}
               className="inline-flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-border bg-secondary text-foreground transition-colors hover:border-primary/60 hover:text-primary focus-visible:ring-2 focus-visible:ring-ring"
             >
               <X className="size-4" aria-hidden="true" />
@@ -202,7 +208,7 @@ export function MediaLightbox({
                 <button
                   type="button"
                   onClick={() => onIndexChange((index - 1 + photos.length) % photos.length)}
-                  aria-label="Foto sebelumnya"
+                  aria-label={lb.prev}
                   className="absolute left-2 inline-flex size-10 cursor-pointer items-center justify-center rounded-full border border-border/80 bg-background/80 text-foreground backdrop-blur-sm transition-colors hover:border-primary/60 hover:text-primary focus-visible:ring-2 focus-visible:ring-ring"
                 >
                   <ChevronLeft className="size-5" aria-hidden="true" />
@@ -210,7 +216,7 @@ export function MediaLightbox({
                 <button
                   type="button"
                   onClick={() => onIndexChange((index + 1) % photos.length)}
-                  aria-label="Foto berikutnya"
+                  aria-label={lb.next}
                   className="absolute right-2 inline-flex size-10 cursor-pointer items-center justify-center rounded-full border border-border/80 bg-background/80 text-foreground backdrop-blur-sm transition-colors hover:border-primary/60 hover:text-primary focus-visible:ring-2 focus-visible:ring-ring"
                 >
                   <ChevronRight className="size-5" aria-hidden="true" />
@@ -233,6 +239,8 @@ export function MediaGallery({
   photos: MediaItem[]
   columnsClass?: string
 }) {
+  const { lang } = usePreferences()
+  const lb = uiCopy[lang].lightbox
   const [index, setIndex] = useState(-1)
   return (
     <>
@@ -242,7 +250,7 @@ export function MediaGallery({
             key={photo.src}
             type="button"
             onClick={() => setIndex(idx)}
-            aria-label={`Lihat ${photo.alt}`}
+            aria-label={`${lb.viewPrefix} ${photo.alt}`}
             className="group relative aspect-[4/3] cursor-pointer overflow-hidden rounded-lg border border-border/80 bg-secondary outline-none transition-all duration-200 hover:border-primary/60 focus-visible:ring-2 focus-visible:ring-ring"
           >
             <img
@@ -269,6 +277,8 @@ export function MediaGallery({
 }
 
 export function Timeline({ items }: { items: Entry[] }) {
+  const { lang } = usePreferences()
+  const lb = uiCopy[lang].lightbox
   const [active, setActive] = useState<{ title: string; photos: MediaItem[]; index: number } | null>(null)
 
   return (
@@ -288,7 +298,7 @@ export function Timeline({ items }: { items: Entry[] }) {
                     key={photo.src}
                     type="button"
                     onClick={() => setActive({ title: i.title, photos: i.photos!, index: idx })}
-                    aria-label={`Lihat ${photo.alt}`}
+                    aria-label={`${lb.viewPrefix} ${photo.alt}`}
                     className="group relative aspect-[4/3] cursor-pointer overflow-hidden rounded-lg border border-border/80 bg-secondary outline-none transition-all duration-200 hover:border-primary/60 focus-visible:ring-2 focus-visible:ring-ring"
                   >
                     <img

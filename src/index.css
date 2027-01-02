@@ -2,6 +2,27 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
+  --background: #f4f5f7;
+  --foreground: #111315;
+  --card: #ffffff;
+  --card-foreground: #111315;
+  --popover: #ffffff;
+  --popover-foreground: #111315;
+  --primary: #3a6600;
+  --primary-foreground: #ffffff;
+  --secondary: #e9ecf0;
+  --secondary-foreground: #111315;
+  --muted: #e9ecf0;
+  --muted-foreground: #4b525c;
+  --accent: #dfe3e8;
+  --accent-foreground: #111315;
+  --border: #d8dde4;
+  --input: #d8dde4;
+  --ring: #3a6600;
+  --radius: 0.75rem;
+}
+
+.dark {
   --background: #0a0a0a;
   --foreground: #f0f2f5;
   --card: #131313;
@@ -19,7 +40,6 @@
   --border: #262626;
   --input: #262626;
   --ring: #c9f31d;
-  --radius: 0.75rem;
 }
 
 @theme inline {
@@ -54,11 +74,15 @@
 
   html {
     scroll-behavior: smooth;
+    color-scheme: light;
+  }
+
+  html.dark {
     color-scheme: dark;
   }
 
   body {
-    @apply bg-background text-foreground font-sans antialiased;
+    @apply bg-background text-foreground font-sans antialiased transition-colors duration-200;
   }
 
   h1,
@@ -85,6 +109,10 @@
 
 .pulse-dot {
   animation: pulse-ring 2.4s infinite;
+  box-shadow: 0 0 0 0 rgb(58 102 0 / .45);
+}
+
+.dark .pulse-dot {
   box-shadow: 0 0 0 0 rgb(201 243 29 / .6);
 }
 
